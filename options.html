@@ -1,0 +1,225 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTS — Your profile</title>
+
+<style>
+  :root { --bg:#ffffff; --surface:#ffffff; --raise:#fafafa; --ink:#0b0b0b; --muted:#6e6e6e; --line:#e7e7e7; --accent:#7a1f2b; --on-ink:#ffffff; --bad:#a3192b; --warn:#8a5a00; --good:#2f6b3f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --surface:#111111; --raise:#151515; --ink:#f4f4f4; --muted:#9c9c9c; --line:#262626; --accent:#c64a5d; --on-ink:#0a0a0a; --bad:#ef6b7c; --warn:#e0b25c; --good:#7cc58f; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui, Manrope, system-ui, sans-serif); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
+  header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); margin: 0 0 6px; }
+  h1 { font-family: var(--display, "Bodoni Moda", Georgia, serif); font-weight: 500; font-size: 2.4rem; line-height: 1.05; margin: 0; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.92rem; max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: inherit; cursor: pointer; }
+  .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--on-ink); border-radius: 2px; padding: 9px 16px; font-weight: 600; font-size: 0.84rem; letter-spacing: 0.04em; }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+  nav { position: sticky; top: 20px; align-self: start; display: grid; gap: 2px; }
+  nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-left: 2px solid transparent; font-size: 0.86rem; font-weight: 600; }
+  nav a:hover, nav a.on { color: var(--ink); border-left-color: var(--accent); }
+  .meter { margin: 14px 10px 0; font-size: 0.75rem; color: var(--muted); }
+  .meter .track { height: 4px; background: var(--line); margin-top: 6px; }
+  .meter .fill { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  .meter b { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--ink); }
+  main { display: grid; gap: 28px; min-width: 0; }
+  section { border-top: 1px solid var(--ink); padding-top: 14px; scroll-margin-top: 16px; }
+  section h2 { font-family: var(--display, "Bodoni Moda", Georgia, serif); font-weight: 500; font-size: 1.4rem; margin: 0 0 2px; display: flex; gap: 10px; align-items: baseline; }
+  section h2 span { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--accent); }
+  section > .sub { margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 14px; }
+  label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  label small { font-weight: 400; }
+  input, select, textarea { font: inherit; font-size: 0.93rem; color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; width: 100%; }
+  textarea { min-height: 120px; resize: vertical; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.82rem; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; font-size: 0.9rem; }
+  .check input { width: auto; }
+  .full { grid-column: 1 / -1; }
+  .hint { border-left: 2px solid var(--accent); padding: 2px 0 2px 12px; color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+  code { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; background: var(--raise); border: 1px solid var(--line); padding: 0 4px; }
+  .status { font-size: 0.8rem; color: var(--muted); min-width: 90px; text-align: right; }
+  .status.ok { color: var(--good); }
+  .result { border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 14px 16px; margin-top: 12px; }
+  .welcome { border: 1px solid var(--accent); background: var(--soft, transparent); padding: 16px 18px; }
+  .share { background: var(--raise); border: 1px solid var(--line); padding: 14px 16px; display: grid; gap: 8px; }
+  .share ol { margin: 0; padding-left: 20px; }
+  @media (max-width: 760px) { .page { grid-template-columns: 1fr; } nav { position: static; display: flex; flex-wrap: wrap; } nav a { border-left: none; border-bottom: 2px solid transparent; } .meter { width: 100%; } }
+</style>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="roles.css"><link rel="icon" href="icons/mark.svg"></head>
+<body class="options">
+<div class="page">
+  <header>
+    <div>
+      <p class="eyebrow">CTS · Profile</p>
+      <h1>Your <em>profile</em></h1>
+      <p class="sub">CTS scores every job post against what you put here. It stays in this browser only. Be honest — only list skills you can prove.</p>
+    </div>
+    <div class="actions">
+      <span class="status" id="saveState" role="status">Not saved yet</span>
+      <button class="btn ghost" id="importBtn" type="button">Import profile</button>
+      <button class="btn ghost" id="exportBtn" type="button">Export profile</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <a href="#you">1 · You</a>
+    <a href="#elig">2 · Eligibility</a>
+    <a href="#targets">3 · Targets</a>
+    <a href="#skills">4 · Skills</a>
+    <a href="#proof">5 · Proof</a>
+    <a href="#noclaim">6 · Don't claim</a>
+    <a href="#resumes">7 · Resumes</a>
+    <a href="#settings">8 · Settings</a>
+    <a href="#test">9 · Test it</a>
+    <div class="meter">Profile <b id="pct">0%</b> complete<div class="track"><div class="fill" id="fill"></div></div></div>
+  </nav>
+
+  <main id="form">
+    <section id="welcome" class="welcome" hidden>
+      <h2><span>00</span>Welcome to CTS</h2>
+      <p class="sub">Coming from an older version? Restore your backup and everything comes back — jobs, profile, contacts. Otherwise fill in your profile below.</p>
+      <div class="actions"><button class="btn" id="welcomeRestore" type="button">Restore from backup</button><button class="btn ghost" id="welcomeSkip" type="button">Start fresh</button></div>
+      <p class="sub" style="margin-top:8px">Backups live in your Downloads folder › CTS6-preview-backups (or wherever you saved “job-saver-backup-….json”).</p>
+    </section>
+    <section id="you">
+      <h2><span>01</span>You</h2>
+      <p class="sub">Your name shows on the popup so you know whose profile is loaded.</p>
+      <div class="grid">
+        <label>Full name<input data-k="name" placeholder="Your name (optional)"></label>
+        <label>Email <small>(optional)</small><input data-k="email" type="email"></label>
+        <label class="full">One-line headline<input data-k="headline" placeholder="Your profession or area of interest"></label>
+      </div>
+    </section>
+
+    <section id="elig">
+      <h2><span>02</span>Eligibility</h2>
+      <p class="sub">Used to catch posts you can't apply to: years of experience, degree, graduation window, sponsorship, clearance.</p>
+      <div class="grid">
+        <label>Highest degree (finished or in progress)
+          <select data-k="degree"><option value="">Not specified</option><option value="bachelor">Bachelor's</option><option value="master">Master's</option><option value="phd">PhD</option><option value="associate">Associate</option><option value="none">No degree</option></select>
+        </label>
+        <label>Field<input data-k="field" placeholder="Your field of study"></label>
+        <label>School<input data-k="school"></label>
+        <label>Graduation (month)<input data-k="gradDate" type="month"></label>
+        <label>Full-time years of experience<input data-k="years" type="number" min="0" max="100" step="0.5"></label>
+        <label>Work authorization in the U.S.
+          <select data-k="auth"><option value="">Not specified</option>
+            <option value="citizen">U.S. citizen</option>
+            <option value="pr">Green card / permanent resident</option>
+            <option value="authorized">Authorized, no sponsorship needed</option>
+            <option value="needs">Will need sponsorship (e.g. F-1 OPT → H-1B)</option>
+          </select>
+        </label>
+        <label>Current location<input data-k="location" placeholder="City, State"></label>
+        <div class="full" style="display:flex;flex-wrap:wrap;gap:8px 22px">
+          <label>Active security clearance<select data-k="clearance"><option value="">Not specified</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label class="check"><input type="checkbox" data-k="relocate"> Open to relocation</label>
+          <label class="check"><input type="checkbox" data-k="jobTypes.fulltime"> Looking for full-time</label>
+          <label class="check"><input type="checkbox" data-k="jobTypes.intern"> Looking for internships</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="targets">
+      <h2><span>03</span>Targets</h2>
+      <p class="sub">Job titles you want, words that mean "not for me", and companies you care about most.</p>
+      <div class="grid">
+        <label>Target job titles <small>(one per line)</small><textarea data-k="targetRoles" placeholder="Enter a job title per line"></textarea></label>
+        <label>Avoid words in the title <small>(comma separated)</small><textarea data-k="avoidWords" placeholder="Optional exclusions"></textarea></label>
+        <label class="full">Target companies <small>(comma separated, small score boost)</small><input data-k="targetCompanies" placeholder="Enter company names"></label>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2><span>04</span>Skills</h2>
+      <p class="hint">Choose suggestions or type any skill. Use one line per skill, or separate them with commas. To include other spellings, enter a line like <code>Customer support = client support, customer assistance</code>.</p><div id="skillPicker"></div>
+      <div class="grid">
+        <label>Strong — you've used it in real work or projects<textarea data-k="strongSkills" style="min-height:220px" placeholder="Add your own skills, one per line"></textarea></label>
+        <label>Basics — you know the fundamentals (half credit)<textarea data-k="familiarSkills" style="min-height:220px" placeholder="Skills you are learning"></textarea></label>
+      </div>
+      
+    </section>
+
+    <section id="proof">
+      <h2><span>05</span>Proof</h2>
+      <p class="sub">One project, job or course per line, with the skills and numbers in it. When a job asks for a skill, CTS shows the line that proves it.</p>
+      <label>Projects and experience<textarea data-k="projects" style="min-height:180px" placeholder="Describe a project, your contribution and the outcome"></textarea></label>
+    </section>
+
+    <section id="noclaim">
+      <h2><span>06</span>Don't claim</h2>
+      <p class="sub">Things you have NOT done. If a job asks for them, CTS warns you so you don't put them on a resume. They count as gaps.</p>
+      <label>Must not claim <small>(one per line)</small><textarea data-k="mustNotClaim" placeholder="Optional skills to exclude"></textarea></label>
+    </section>
+
+    <section id="resumes">
+      <h2><span>07</span>Resumes</h2>
+      <p class="sub">One resume version per line: <code>Name: keyword, keyword</code>. CTS scores each version against the job's requirements (each requirement counted once, long keyword lists don't win by size) and says “No clear winner” when two are close.</p>
+      <label>Resume versions<textarea data-k="resumes" placeholder="Main: communication skills, project management"></textarea></label>
+      <label style="margin-top:12px">Resume contents <small>(optional, better picks — paste each resume's text under a line like <code>=== Main ===</code>)</small><textarea data-k="resumeTexts" style="min-height:160px" placeholder="=== Main ===&#10;Paste your resume text here"></textarea></label>
+    </section>
+
+    <section id="settings">
+      <h2><span>08</span>Settings</h2>
+      <div class="grid">
+        <label>Theme
+          <select data-k="theme"><option value="tapeout">Tapeout — white, black, burgundy</option><option value="silicon">Silicon — charcoal, copper</option><option value="waveform">Waveform — terminal green</option><option value="wafer">Wafer — iridescent</option><option value="blueprint">Blueprint — drafting grid</option><option value="paper">Paper — warm, serif</option><option value="custom">Custom — your accent</option></select>
+        </label>
+        <label>Light / dark<select data-k="themeMode"><option value="auto">Auto (follow my computer)</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Motion<select data-k="motion"><option value="full">Full</option><option value="subtle">Subtle</option><option value="off">Off</option></select></label>
+        <label>Custom accent <small>(used by the Custom theme)</small><input data-k="accent" type="color" style="height:40px;padding:2px"></label>
+        <label>Follow up after (days)<input data-k="followUpDays" type="number" min="1" max="60"></label>
+        <label>Morning reminder at<select data-k="reminderHour"><option value="6">6:00 AM</option><option value="7">7:00 AM</option><option value="8">8:00 AM</option><option value="9">9:00 AM</option><option value="10">10:00 AM</option><option value="11">11:00 AM</option><option value="12">12:00 PM</option></select></label>
+        <label class="check full"><input type="checkbox" data-k="showBadge"> Show the fit badge on job pages</label>
+        <label class="check full"><input type="checkbox" data-k="reminders"> Morning reminder for due follow-ups, referral asks and interviews</label>
+        <label class="check full"><input type="checkbox" data-k="autoBackup"> Back up automatically (daily, only when something changed) to Downloads › CTS6-preview-backups</label>
+      </div>
+      <div class="share" style="margin-top:16px">
+        <strong>Sharing with a friend</strong>
+        <ol>
+          <li>Send them the extension zip only — not your exported profile.</li>
+          <li>They unzip it, open <code>chrome://extensions</code>, turn on Developer mode, click <em>Load unpacked</em> and pick the folder.</li>
+          <li>This page opens for them. They fill in their own details, and the scores are then about them. Everything stays in their own browser.</li>
+        </ol>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn ghost" id="backupNow" type="button">Back up now</button>
+        <button class="btn ghost" id="restoreBtn" type="button">Restore from backup</button>
+        <button class="btn ghost" id="remindNow" type="button">Test reminder</button>
+        <button class="btn danger" id="resetBtn" type="button">Clear my profile</button>
+        <span class="status" id="backupState" style="text-align:left"></span>
+      </div>
+    </section>
+
+    <section id="test">
+      <h2><span>09</span>Test it</h2>
+      <p class="sub">Paste any job description to see how CTS scores it for you.</p>
+      <div class="grid">
+        <label>Company<input id="tCompany"></label>
+        <label>Job title<input id="tRole" placeholder="Enter the job title"></label>
+        <label class="full">Job description<textarea id="tText" style="min-height:180px"></textarea></label>
+      </div>
+      <div class="actions" style="margin-top:10px"><button class="btn" id="testBtn" type="button">Score it</button></div>
+      <div class="result" id="tResult" hidden></div>
+    </section>
+  </main>
+</div>
+<script src="web.js"></script><script src="themes.js"></script><script src="roles.js"></script>
+<script src="store.js"></script>
+<script src="profile.js"></script>
+<script src="match.js"></script><script src="skills.js"></script>
+<script src="fitview.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

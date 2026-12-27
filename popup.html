@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<style>
+  :root { --bg:#ffffff; --surface:#fafafa; --ink:#0b0b0b; --muted:#6e6e6e; --line:#e7e7e7; --accent:#7a1f2b; --on-ink:#ffffff; --bad:#a3192b; --warn:#8a5a00; --good:#2f6b3f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --surface:#151515; --ink:#f4f4f4; --muted:#9c9c9c; --line:#262626; --accent:#c64a5d; --on-ink:#0a0a0a; --bad:#ef6b7c; --warn:#e0b25c; --good:#7cc58f; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { width: 370px; margin: 0; padding: 14px; background: var(--bg); color: var(--ink); font: 13px/1.45 var(--ui, Manrope, system-ui, sans-serif); -webkit-font-smoothing: antialiased; }
+  h1 { font-family: var(--display, "Bodoni Moda", Georgia, serif); font-weight: 600; font-size: 24px; margin: 0; letter-spacing: .02em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .top .bar { margin: 0; }
+  label { display: grid; gap: 2px; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+  input, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 6px 8px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 44px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bar { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+  button { font: inherit; font-size: 12px; letter-spacing: .03em; cursor: pointer; border-radius: 2px; padding: 7px 11px; border: 1px solid var(--ink); }
+  .primary { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+  .primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .ghost:hover { color: var(--accent); border-color: var(--accent); }
+  .icon { padding: 5px 8px; }
+  .danger { background: transparent; color: var(--bad); border-color: var(--bad); padding: 1px 6px; font-size: 11px; }
+  #msg { min-height: 16px; color: var(--accent); font-size: 12px; }
+  h2 { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
+  .card { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 2px; padding: 10px 12px; margin-bottom: 10px; }
+  .setup { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 2px; padding: 10px 12px; margin-bottom: 10px; }
+  .setup p { margin: 0 0 8px; }
+  #list { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow: auto; border-top: 1px solid var(--line); }
+  #list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  #list li span { min-width: 0; overflow-wrap: anywhere; }
+  #list li small { color: var(--muted); display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; }
+  .scanbox { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+  .scanbox span { color: var(--muted); font-size: 11px; }
+  .who { color: var(--muted); font-size: 11px; margin: -6px 0 10px; }
+</style>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="roles.css"><link rel="icon" href="icons/mark.svg"></head>
+<body class="popup">
+  <div class="top">
+    <h1><em>CTS</em></h1>
+    <div class="bar">
+      <button class="primary" id="openDash" title="Open your dashboard">Dashboard</button>
+      <button class="ghost icon" id="openProfile" title="Edit your profile">Profile</button>
+    </div>
+  </div>
+  <p class="who" id="who"></p>
+
+  <div class="setup" id="setup" hidden>
+    <p><strong>Set up your profile first.</strong> Job Saver scores every posting against your own skills, projects and eligibility. Takes about 5 minutes.</p>
+    <button class="primary" id="setupBtn">Set up profile</button>
+  </div>
+
+  <div class="card" id="fit" hidden></div>
+
+  <label>Company<input id="company"></label>
+  <label>Role<input id="role"></label>
+  <div class="row2">
+    <label>Job ID<input id="jobIds"></label>
+    <label>Status
+      <select id="status">
+        <option>Applied</option><option>Planned</option><option>Reached out</option>
+        <option>Referred</option><option>Interviewing</option><option>Waiting</option>
+        <option>Offer</option><option>Rejected</option>
+      </select>
+    </label>
+  </div>
+  <div class="row2">
+    <label>Resume<input id="resume" list="resumeList"><datalist id="resumeList"></datalist></label>
+    <label>Source
+      <select id="source"><option>Cold</option><option>Referral</option><option>Networking</option><option>Recruiter</option><option>Career fair</option></select>
+    </label>
+  </div>
+  <div class="row2">
+    <label>Contact / referrer<input id="contact"></label>
+    <label>Follow up on<input id="followUp" type="date"></label>
+  </div>
+  <label>Notes<textarea id="notes"></textarea></label>
+  <div class="bar">
+    <button class="primary" id="save">Save job</button>
+    <button class="ghost" id="clear">Clear saved</button>
+  </div>
+  <div class="scanbox">
+    <div class="bar" style="margin:0">
+      <button class="ghost" id="scan" title="Reads every application and its status on this page">Scan applications on this page</button>
+      <button class="ghost" id="shot" title="Takes a screenshot of this tab and reads it in the dashboard">Screenshot this tab</button>
+    </div>
+    <span>Scan reads the page directly (uses the Company box above). Screenshot works anywhere — even pages that block scanning — and lets you review before saving.</span>
+  </div>
+  <button class="ghost" hidden id="undoClear">Undo clear</button><button class="ghost" hidden id="forgetClear">Forget cleared jobs</button>
+  <div id="msg" role="status"></div>
+  <h2>Saved here (<span id="count">0</span>)</h2>
+  <ul id="list"></ul>
+  <script src="themes.js"></script><script src="roles.js"></script>
+  <script src="store.js"></script>
+  <script src="profile.js"></script>
+  <script src="match.js"></script>
+  <script src="fitview.js"></script>
+  <script src="applist.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

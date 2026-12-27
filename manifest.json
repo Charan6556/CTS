@@ -1,0 +1,116 @@
+{
+  "manifest_version": 3,
+  "name": "CTS 6.2 \u2022 Career Tracking System",
+  "version": "6.2.0",
+  "description": "CTS \u2014 tracks your job applications, scores every job post against your own profile, and reads application screenshots. All data stays in your browser.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CTS",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.myworkdaysite.com/*",
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.icims.com/*",
+        "https://*.smartrecruiters.com/*",
+        "https://*.eightfold.ai/*",
+        "https://careers.qualcomm.com/*",
+        "https://www.metacareers.com/*",
+        "https://www.amazon.jobs/*",
+        "https://jobs.apple.com/*",
+        "https://*.oraclecloud.com/*",
+        "https://*.taleo.net/*",
+        "https://*.jobvite.com/*",
+        "https://*.successfactors.com/*",
+        "https://*.successfactors.eu/*",
+        "https://*.sapsf.com/*",
+        "https://*.brassring.com/*",
+        "https://*.workable.com/*",
+        "https://*.bamboohr.com/*",
+        "https://*.jibeapply.com/*",
+        "https://*.avature.net/*",
+        "https://*.ultipro.com/*",
+        "https://*.paylocity.com/*",
+        "https://*.dayforcehcm.com/*",
+        "https://careers.amd.com/*",
+        "https://careers.hpe.com/*",
+        "https://careers.synopsys.com/*",
+        "https://careers.arm.com/*",
+        "https://jobs.careers.microsoft.com/*",
+        "https://www.google.com/about/careers/*",
+        "https://account.amazon.jobs/*",
+        "https://jobs.intel.com/*",
+        "https://careers.micron.com/*",
+        "https://careers.cadence.com/*"
+      ],
+      "js": [
+        "profile.js",
+        "themes.js",
+        "roles.js",
+        "store.js",
+        "extract.js",
+        "match.js",
+        "fitview.js",
+        "applist.js",
+        "capture.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "short_name": "CTS",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+J"
+      },
+      "description": "Open the CTS popup"
+    },
+    "save-job": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save the job you're viewing (as Planned)"
+    },
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Open the CTS dashboard"
+    }
+  }
+}
